@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Bajrang Mandal - Official Website</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8e1;
+    color: #4a1c1c;
+}
+
+header {
+    background: linear-gradient(to right, #b71c1c, #f9a825);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #8e0000;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: gold;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: white;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #b71c1c;
+}
+
+.footer {
+    background: #8e0000;
+    color: gold;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Gallery */
+.gallery img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    margin: 10px;
+    border: 4px solid gold;
+    border-radius: 10px;
+}
+
+/* Donate Button */
+.donate-btn {
+    background: #b71c1c;
+    color: gold;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 8px;
+}
+
+.donate-btn:hover {
+    background: gold;
+    color: #b71c1c;
+}
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, #b71c1c, #f9a825);
+    color: white;
+    padding: 20px;
+    position: relative;
+}
+
+.logo {
+    position: absolute;
+    left: 20px;
+}
+
+.logo img {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    border: 2px solid gold;
+    background: white;
+}
+
+.title {
+    text-align: center;
+}
+/* Lightbox background */
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Lightbox image */
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 4px solid gold;
+    border-radius: 10px;
+}
+
+/* Gallery hover */
+.gallery img {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+#countdown-box {
+    margin-top: 30px;
+    background: #b71c1c;
+    color: gold;
+    display: inline-block;
+    padding: 20px 30px;
+    border-radius: 10px;
+    border: 3px solid gold;
+}
+
+#countdown {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+/* Mobile Menu Icon */
+.menu-icon {
+    display: none;
+    font-size: 28px;
+    color: gold;
+    cursor: pointer;
+    padding: 5px 15px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+
+    /* Header layout */
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        position: static;
+        margin-bottom: 10px;
+    }
+
+    /* Navigation */
+    .menu-icon {
+        display: block;
+        text-align: right;
+    }
+
+    #menu-links {
+        display: none;
+        flex-direction: column;
+        background: #8e0000;
+        padding: 10px 0;
+    }
+
+    #menu-links a {
+        display: block;
+        margin: 10px 0;
+        font-size: 18px;
+    }
+
+    /* Gallery images */
+    .gallery img {
+        width: 90%;
+        height: auto;
+    }
+
+    /* Countdown box */
+    #countdown-box {
+        width: 90%;
+        font-size: 18px;
+    }
+}
+
+
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+    <a href="#home">
+        <img src="logo.jpeg" alt="Mandal Logo">
+    </a>
+</div>
+
+
+    <div class="title">
+        <h1>जय बजरंग मंडळ</h1>
+        <h3>“भक्ती, सेवा आणि उत्सवाचा संगम”</h3>
+        <p>Near Hanuman Mandir, Kashiram Nagar, Khaiwadi, Bhusawal</p>
+    </div>
+</header>
+
+
+<nav>
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <div id="menu-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Mandal</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#donate">Donate</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+
+<section id="home">
+    <h2>Welcome to Jay Bajrang Mandal</h2>
+    <p>
+        We warmly welcome all devotees to celebrate Ganesh Utsav with devotion,
+        unity, and joy. Our mandal stands for culture, service, and community spirit.
+    </p>
+    <div id="countdown-box">
+    <h2>Ganesh Utsav Countdown</h2>
+    <div id="countdown"></div>
+</div>
+
+</section>
+
+<section id="about">
+    <h2>About Our Mandal</h2>
+    <p>
+        Jay Bajrang Mandal, located in Kashiram Nagar, Khaiwadi, Bhusawal,
+        has been serving the community with dedication.  
+        Every year, we organize Ganesh Utsav with traditional values,
+        cultural programs, and social activities.
+    </p>
+</section>
+
+<section id="gallery">
+    <h2>Gallery</h2>
+
+    <div class="gallery">
+        <img src="pic1.jpeg" onclick="openLightbox(this.src)" alt="Ganesh Photo 1">
+        <img src="pic2.jpeg" onclick="openLightbox(this.src)" alt="Ganesh Photo 2">
+        <img src="pic3.jpeg" onclick="openLightbox(this.src)" alt="Ganesh Photo 3">
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+</div>
+
+
+<section id="donate">
+    <h2>Support Our Mandal</h2>
+    <p>Your contribution helps us organize Ganesh Utsav and community activities.</p>
+    <br>
+    <a class="donate-btn" href="#">Donate Now</a>
+    <p>(Later we can connect this to UPI / QR / Bank details)</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Address:</strong> Near Hanuman Mandir, Kashiram Nagar, Khaiwadi, Bhusawal, Jalgaon</p>
+    <p><strong>Instagram:</strong> @jaybajrangmandal1985</p>
+    <p><strong>Email:</strong> jaybajrangmandal1984@email.com</p>
+</section>
+
+<div class="footer">
+    <p>© 2026 Jay Bajrang Mandal | All Rights Reserved</p>
+</div>
+<script>
+function openLightbox(src) {
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("lightbox-img").src = src;
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+<script>
+// 🎯 Set Ganesh Chaturthi Date Here
+// Example: 7 September 2026, 6:00 AM
+const ganeshDate = new Date("September 14, 2026 06:00:00").getTime();
+
+const countdownFunction = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = ganeshDate - now;
+
+    if (distance < 0) {
+        clearInterval(countdownFunction);
+        document.getElementById("countdown").innerHTML = "🎉 Ganesh Utsav Started! 🎉";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        days + " Days " + hours + " Hours " + minutes + " Minutes " + seconds + " Seconds ";
+}, 1000);
+</script>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("menu-links");
+    if (menu.style.display === "block") {
+        menu.style.display = "none";
+    } else {
+        menu.style.display = "block";
+    }
+}
+</script>
+
+
+</body>
+</html>
